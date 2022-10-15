@@ -109,24 +109,48 @@ original image: step_images/step6
 
 <img src="http://www.qyjohn.net/wp-content/uploads/2017/03/Slide5.png" height="350" width="400" >
 
+**Tasks break-down:**
+
+**Problem I got:** 
+
+**Output:** 
 
 ## **LEVEL 3 - Scaling EC2 Servers with ASG**
 
 <img src="http://www.qyjohn.net/wp-content/uploads/2017/03/Slide6.png" height="350" width="400" >
 
+**Tasks break-down:**
+
+**Problem I got:** 
+
+**Output:** 
 
 ## **LEVEL 4 - Multi EC2 Servers with ElastiCache (Redis)**
 
-
 <img src="http://www.qyjohn.net/wp-content/uploads/2017/03/Slide7.png" height="350" width="400" >
 
+**Tasks break-down:**
+
+**Problem I got:** 
+
+**Output:** 
 
 ## **LEVEL 5 - Multi EC2 Servers with CDN(CloudFront)**
 
 <img src="http://www.qyjohn.net/wp-content/uploads/2015/01/Level_5.png" height="350" width="400" >
 
+**Tasks break-down:**
+
+**Problem I got:** 
+
+**Output:** 
 
 ## **LEVEL 6 - Multi EC2 Servers with Kinesis Analysis**
 
 <img src="http://www.qyjohn.net/wp-content/uploads/2015/01/Level_6.png" height="350" width="400" >
 
+**Tasks break-down:**
+
+**Problem I got:** 
+
+**Output:** 
