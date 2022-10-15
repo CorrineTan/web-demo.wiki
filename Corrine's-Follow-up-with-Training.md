@@ -97,19 +97,21 @@ https://computingforgeeks.com/mount-aws-efs-file-system-on-ec2/
 https://stackoverflow.com/questions/20723803/pdoexception-sqlstatehy000-2002-no-such-file-or-directory 
 Modified the db_hostname to ip adress of the DB server fixed the issue.
 
-4. ElasticCache port: 6379 for Redis 
+4. All port I opened in EC2 Inbound rule after this step: (SG even need to open port for itself)
+
+original image: step_images/step7
+
+<img src="https://github.com/CorrineTan/web-demo/blob/master/steps_images/step7.png">
 
 **Output:** 
 
-original image: step_images/step8
+original image: step_images/step8 and step_images/step8_2
+
+ELB works and user session "sticks":
 
 <img src="https://github.com/CorrineTan/web-demo/blob/master/steps_images/step8.png">
+<img src="https://github.com/CorrineTan/web-demo/blob/master/steps_images/step8_2.png">
 
-All port I opened in EC2 Inbound rule after this step: (SG even need to open port for itself)
-
-original image: step_images/step8
-
-<img src="https://github.com/CorrineTan/web-demo/blob/master/steps_images/step7.png">
 
 ## **LEVEL 2 - Two EC2 Server with S3 and ELB Web Application**
 
