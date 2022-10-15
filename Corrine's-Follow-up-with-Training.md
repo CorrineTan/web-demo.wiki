@@ -193,15 +193,30 @@ original image: step_images/step8 and step_images/step14
 <img src="https://github.com/CorrineTan/web-demo/blob/master/steps_images/step14.png">
 
 
-## **LEVEL 4 - Multi EC2 Servers with ElastiCache (Redis)**
+## **LEVEL 4 - Multi EC2 Servers with Database Cache (Redis)**
 
 <img src="http://www.qyjohn.net/wp-content/uploads/2017/03/Slide7.png" height="350" width="400" >
 
 **Tasks break-down:**
+1. Using the same ElastiCache (Redis for me) instance for session sharing
+2. Change the config.php with the Cache configruations and open a redis connection with port 6379
 
 **Problem I got:** 
+N/A for this Level 💯 
 
 **Output:** 
+
+Refresh the demo application in your browser, I was able to see that the “Fetching N records from the database.” message is now gone, indicating that the information you are seeing is obtained from ElastiCache:
+
+original image: step_images/step8 and step_images/step20
+
+<img src="https://github.com/CorrineTan/web-demo/blob/master/steps_images/step20.png">
+
+When uploading a new image, I was able to see this message again, indicating the cache is being updated:
+
+original image: step_images/step8 and step_images/step19
+
+<img src="https://github.com/CorrineTan/web-demo/blob/master/steps_images/step19.png">
 
 ## **LEVEL 5 - Multi EC2 Servers with CDN(CloudFront)**
 
