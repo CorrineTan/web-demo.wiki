@@ -35,7 +35,8 @@ Apache2 logs located in: /var/log/apache2/access.log and /var/log/apache2/error.
 7. Upload Large image (>20MB) for testing and should get into broken image issue. 
 
 Output:
-<img src="https://github.com/CorrineTan/web-demo/blob/master/steps_images/step1.png" height="700" width="400" >
+
+<img src="https://github.com/CorrineTan/web-demo/blob/master/steps_images/step1.png" height="400" width="600" >
 
 Problem I got:
 1. Upload Large image test_images/people.jpg (2.8MB) for testing and got into broken image issue:
