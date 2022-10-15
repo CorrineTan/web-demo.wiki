@@ -101,15 +101,26 @@ Modified the db_hostname to ip adress of the DB server fixed the issue.
 
 **Output:** 
 
-original image: step_images/step6
+original image: step_images/step8
 
-<img src="https://github.com/CorrineTan/web-demo/blob/master/steps_images/step6.png">
+<img src="https://github.com/CorrineTan/web-demo/blob/master/steps_images/step8.png">
+
+All port I opened in EC2 Inbound rule after this step: (SG even need to open port for itself)
+
+original image: step_images/step8
+
+<img src="https://github.com/CorrineTan/web-demo/blob/master/steps_images/step7.png">
 
 ## **LEVEL 2 - Two EC2 Server with S3 and ELB Web Application**
 
 <img src="http://www.qyjohn.net/wp-content/uploads/2017/03/Slide5.png" height="350" width="400" >
 
 **Tasks break-down:**
+1. Create a S3 bucket 
+2. Create a IAM role with S3 Full Access open to this created S3 bucket
+3. Modify config.php s3 related configs
+4. Troubleshooting:
+/var/log/apache2/error.log
 
 **Problem I got:** 
 
@@ -120,6 +131,7 @@ original image: step_images/step6
 <img src="http://www.qyjohn.net/wp-content/uploads/2017/03/Slide6.png" height="350" width="400" >
 
 **Tasks break-down:**
+
 
 **Problem I got:** 
 
