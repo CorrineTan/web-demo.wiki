@@ -50,33 +50,33 @@ Output:
  
 
 
-**LEVEL 1 - Two EC2 Server with EFS and ELB Web Application**
+## **LEVEL 1 - Two EC2 Server with EFS and ELB Web Application**
 
 <img src="http://www.qyjohn.net/wp-content/uploads/2017/02/Level_1.png" height="350" width="400" >
 
 
-**LEVEL 2 - Two EC2 Server with S3 and ELB Web Application**
+## **LEVEL 2 - Two EC2 Server with S3 and ELB Web Application**
 
 <img src="http://www.qyjohn.net/wp-content/uploads/2017/03/Slide5.png" height="350" width="400" >
 
 
-**LEVEL 3 - Scaling EC2 Servers with ASG**
+## **LEVEL 3 - Scaling EC2 Servers with ASG**
 
 <img src="http://www.qyjohn.net/wp-content/uploads/2017/03/Slide6.png" height="350" width="400" >
 
 
-**LEVEL 4 - Multi EC2 Servers with ElastiCache (Redis)**
+## **LEVEL 4 - Multi EC2 Servers with ElastiCache (Redis)**
 
 
 <img src="http://www.qyjohn.net/wp-content/uploads/2017/03/Slide7.png" height="350" width="400" >
 
 
-**LEVEL 5 - Multi EC2 Servers with CDN(CloudFront)**
+## **LEVEL 5 - Multi EC2 Servers with CDN(CloudFront)**
 
 <img src="http://www.qyjohn.net/wp-content/uploads/2015/01/Level_5.png" height="350" width="400" >
 
 
-**LEVEL 6 - Multi EC2 Servers with Kinesis Analysis**
+## **LEVEL 6 - Multi EC2 Servers with Kinesis Analysis**
 
 <img src="http://www.qyjohn.net/wp-content/uploads/2015/01/Level_6.png" height="350" width="400" >
 
