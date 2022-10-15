@@ -22,27 +22,27 @@ Following John's totorial, we were able to accomplish this goal through the foll
 
 **(1) LEVEL 1 - Two EC2 Server with EFS and ELB Web Application**
 
-![LEVEL 1](http://www.qyjohn.net/wp-content/uploads/2017/02/Level_1.png =250x250)
+![LEVEL 1](http://www.qyjohn.net/wp-content/uploads/2017/02/Level_1.png | width=100)
 
 **(2) LEVEL 2 - Two EC2 Server with S3 and ELB Web Application**
 
-![LEVEL 2](http://www.qyjohn.net/wp-content/uploads/2017/03/Slide5.png =250x250)
+![LEVEL 2](http://www.qyjohn.net/wp-content/uploads/2017/03/Slide5.png | width=100)
 
 **(3) LEVEL 3 - Scaling EC2 Servers with ASG**
 
-![LEVEL 3](http://www.qyjohn.net/wp-content/uploads/2017/03/Slide6.png =250x250)
+![LEVEL 3](http://www.qyjohn.net/wp-content/uploads/2017/03/Slide6.png | width=100)
 
 **(4) LEVEL 4 - Multi EC2 Servers with ElastiCache (Redis)**
 
-![LEVEL 4](http://www.qyjohn.net/wp-content/uploads/2017/03/Slide7.png =250x250)
+![LEVEL 4](http://www.qyjohn.net/wp-content/uploads/2017/03/Slide7.png | width=100)
 
 
 **(5) LEVEL 5 - Multi EC2 Servers with CDN(CloudFront)**
 
-![Web Demo](http://www.qyjohn.net/wp-content/uploads/2015/01/Level_5.png =250x250)
+![Web Demo](http://www.qyjohn.net/wp-content/uploads/2015/01/Level_5.png | width=100)
 
 
 **(6) LEVEL 6 - Multi EC2 Servers with Kinesis Analysis**
 
-![Web Demo](http://www.qyjohn.net/wp-content/uploads/2015/01/Level_6.png =250x250)
+![Web Demo](http://www.qyjohn.net/wp-content/uploads/2015/01/Level_6.png | width=100)
 
