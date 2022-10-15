@@ -147,11 +147,51 @@ original image: step_images/step8 and step_images/step11
 <img src="http://www.qyjohn.net/wp-content/uploads/2017/03/Slide6.png" height="350" width="400" >
 
 **Tasks break-down:**
-
+1. Create a launch configuration using the AMI and IAM (S3 full permission) role
+2. Create ASG with launch configuraiton
+3. Create CloudWatch alarm against ELB response time. Create scale-in, scale-out ASG scaling policy respectively
+4. Modify the "latency" value in config.php to simulate heavy/light workloads.
 
 **Problem I got:** 
+1. Ensure about which CW metrics is refering to the ELB response time
+https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-cloudwatch-metrics.html#load-balancer-metrics-alb from here I believe it's "TargetResponseTime"
+
+2. https://docs.amazonaws.cn/en_us/autoscaling/ec2/userguide/as-scaling-simple-step.html#policy-creating-aws-cli
+
+3. 403 Forbidden for newly added instance
+
+Check the /var/log/apache2/error.log found the error related to "Symbolic link":
+```
+[Sat Oct 15 02:02:06.548332 2022] [core:error] [pid 969] [client 172.31.2.226:38218] AH00037: Symbolic link not allowed or link target not accessible: /var/www/html/web-demo, referer: http://photoserveralb-842575293.us-east-1.elb.amazonaws.com/web-demo/index.php
+```
+Further Checking:
+```
+ubuntu@ip-172-31-2-139:/var/www/html$ ll web-demo
+lrwxrwxrwx 1 root root 13 Oct 14 11:58 web-demo -> /efs/web-demo
+```
+https://unix.stackexchange.com/questions/20993/symbolic-link-not-allowed-or-link-target-not-accessible-apache-on-centos-6
 
 **Output:** 
+
+CloudWatch Alarms for scale-in and scale-out policies:
+
+original image: step_images/step8 and step_images/step15
+
+<img src="https://github.com/CorrineTan/web-demo/blob/master/steps_images/step15.png">
+
+ASG Event triggerd:
+
+original image: step_images/step8 and step_images/step16
+
+<img src="https://github.com/CorrineTan/web-demo/blob/master/steps_images/step16.png">
+
+
+Newly added EC2 instances:
+
+original image: step_images/step8 and step_images/step14
+
+<img src="https://github.com/CorrineTan/web-demo/blob/master/steps_images/step14.png">
+
 
 ## **LEVEL 4 - Multi EC2 Servers with ElastiCache (Redis)**
 
