@@ -99,6 +99,7 @@ Modified the db_hostname to ip adress of the DB server fixed the issue.
 
 **Output:** 
 
+<img src="https://github.com/CorrineTan/web-demo/blob/master/steps_images/step6.png">
 
 ## **LEVEL 2 - Two EC2 Server with S3 and ELB Web Application**
 
