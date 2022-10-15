@@ -16,7 +16,7 @@ Following John's totorial, we were able to accomplish this goal through the foll
 
 (6) Use Kinesis Analytics to perform simple near realtime analysis for your web traffic. 
 
-**(0) LEVEL 0 - Single EC2 Server Web Application**
+**LEVEL 0 - Single EC2 Server Web Application**
 
 <img src="http://www.qyjohn.net/wp-content/uploads/2017/03/Slide3.png" height="350" width="400" >
 
@@ -48,33 +48,35 @@ Output:
 <img src="https://github.com/CorrineTan/web-demo/blob/master/steps_images/step1.png">
 
  
-**(1) LEVEL 1 - Two EC2 Server with EFS and ELB Web Application**
+
+
+**LEVEL 1 - Two EC2 Server with EFS and ELB Web Application**
 
 <img src="http://www.qyjohn.net/wp-content/uploads/2017/02/Level_1.png" height="350" width="400" >
 
 
-**(2) LEVEL 2 - Two EC2 Server with S3 and ELB Web Application**
+**LEVEL 2 - Two EC2 Server with S3 and ELB Web Application**
 
 <img src="http://www.qyjohn.net/wp-content/uploads/2017/03/Slide5.png" height="350" width="400" >
 
 
-**(3) LEVEL 3 - Scaling EC2 Servers with ASG**
+**LEVEL 3 - Scaling EC2 Servers with ASG**
 
 <img src="http://www.qyjohn.net/wp-content/uploads/2017/03/Slide6.png" height="350" width="400" >
 
 
-**(4) LEVEL 4 - Multi EC2 Servers with ElastiCache (Redis)**
+**LEVEL 4 - Multi EC2 Servers with ElastiCache (Redis)**
 
 
 <img src="http://www.qyjohn.net/wp-content/uploads/2017/03/Slide7.png" height="350" width="400" >
 
 
-**(5) LEVEL 5 - Multi EC2 Servers with CDN(CloudFront)**
+**LEVEL 5 - Multi EC2 Servers with CDN(CloudFront)**
 
 <img src="http://www.qyjohn.net/wp-content/uploads/2015/01/Level_5.png" height="350" width="400" >
 
 
-**(6) LEVEL 6 - Multi EC2 Servers with Kinesis Analysis**
+**LEVEL 6 - Multi EC2 Servers with Kinesis Analysis**
 
 <img src="http://www.qyjohn.net/wp-content/uploads/2015/01/Level_6.png" height="350" width="400" >
 
