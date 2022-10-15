@@ -16,33 +16,33 @@ Following John's totorial, we were able to accomplish this goal through the foll
 
 (6) Use Kinesis Analytics to perform simple near realtime analysis for your web traffic. 
 
-**(0) LEVEL 0**
+**(0) LEVEL 0 - Single EC2 Server Web Application**
 
 ![LEVEL 0](http://www.qyjohn.net/wp-content/uploads/2017/03/Slide3.png)
 
-**(1) LEVEL 1**
+**(1) LEVEL 1 - Two EC2 Server with EFS and ELB Web Application**
 
 ![LEVEL 1](http://www.qyjohn.net/wp-content/uploads/2017/02/Level_1.png)
 
-**(2) LEVEL 2**
+**(2) LEVEL 2 - Two EC2 Server with S3 and ELB Web Application**
 
 ![LEVEL 2](http://www.qyjohn.net/wp-content/uploads/2017/03/Slide5.png)
 
-**(3) LEVEL 3**
+**(3) LEVEL 3 - Scaling EC2 Servers with ASG**
 
 ![LEVEL 3](http://www.qyjohn.net/wp-content/uploads/2017/03/Slide6.png)
 
-**(4) LEVEL 4**
+**(4) LEVEL 4 - Multi EC2 Servers with ElastiCache (Redis)**
 
 ![LEVEL 4](http://www.qyjohn.net/wp-content/uploads/2017/03/Slide7.png)
 
 
-**(5) LEVEL 5**
+**(5) LEVEL 5 - Multi EC2 Servers with CDN(CloudFront)**
 
 ![Web Demo](http://www.qyjohn.net/wp-content/uploads/2015/01/Level_5.png)
 
 
-**(6) LEVEL 6**
+**(6) LEVEL 6 - Multi EC2 Servers with Kinesis Analysis**
 
 ![Web Demo](http://www.qyjohn.net/wp-content/uploads/2015/01/Level_6.png)
 
