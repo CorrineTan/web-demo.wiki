@@ -105,7 +105,7 @@ original image: step_images/step7
 
 **Output:** 
 
-original image: step_images/step8 and step_images/step8_2
+original image: step_images/step8_1 and step_images/step8_2
 
 ELB works as we can see different servers when refreshing the page. And user session "sticks" because of the ElasticCache:
 
