@@ -109,7 +109,7 @@ original image: step_images/step8 and step_images/step8_2
 
 ELB works and user session "sticks":
 
-<img src="https://github.com/CorrineTan/web-demo/blob/master/steps_images/step8.png">
+<img src="https://github.com/CorrineTan/web-demo/blob/master/steps_images/step9.png">
 <img src="https://github.com/CorrineTan/web-demo/blob/master/steps_images/step8_2.png">
 
 
