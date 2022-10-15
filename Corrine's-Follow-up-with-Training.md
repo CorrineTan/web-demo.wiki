@@ -79,19 +79,20 @@ ubuntu@ip-172-31-95-90:~$ sudo mount -t nfs4 -o nfsvers=4.1,rsize=1048576,wsize=
 --------------------------------
 mount.nfs4: Connection timed out
 ``` 
-https://docs.aws.amazon.com/efs/latest/ug/troubleshooting-efs-mounting.html#mount-hangs-fails-timeout
+https://docs.aws.amazon.com/efs/latest/ug/troubleshooting-efs-mounting.html#mount-hangs-fails-timeout \n
 Edit the EFS's inbound rule to add Port 2049 open to EC2's Security Group.
 2. Problem met when mounting EFS on EC2 automatically on rebook:
-https://computingforgeeks.com/mount-aws-efs-file-system-on-ec2/
+https://computingforgeeks.com/mount-aws-efs-file-system-on-ec2/ \n
 3. Got a blank page
 ``` 
 /var/log/apache2/error.log:
 --------------------------
 [Fri Oct 14 12:09:44.242681 2022] [php7:error] [pid 17112] [client 52.94.133.138:6574] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /efs/web-demo/config.php:50\nStack trace:\n#0 /efs/web-demo/config.php(50): PDO->__construct('mysql:host=loca...', 'corrine', 'password')\n#1 /efs/web-demo/config.php(15): open_db_connection('localhost', 'web_demo', 'corrine', 'password')\n#2 /efs/web-demo/index.php(8): include('/efs/web-demo/c...')\n#3 {main}\n  thrown in /efs/web-demo/config.php on line 50
 ``` 
-https://stackoverflow.com/questions/20723803/pdoexception-sqlstatehy000-2002-no-such-file-or-directory
+https://stackoverflow.com/questions/20723803/pdoexception-sqlstatehy000-2002-no-such-file-or-directory \n
 Modified the db_hostname to ip adress of the DB server fixed the issue.
-4. ElasticCache port: 6379 for Redis
+4. ElasticCache port: 6379 for Redis \n
+
 **Output:** 
 
 
