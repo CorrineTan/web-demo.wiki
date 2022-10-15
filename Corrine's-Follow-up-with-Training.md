@@ -206,17 +206,18 @@ N/A for this Level 💯
 
 **Output:** 
 
+When uploading a new image, I was able to see this message “Fetching N records from the database.”:
+
+original image: step_images/step8 and step_images/step19
+
+<img src="https://github.com/CorrineTan/web-demo/blob/master/steps_images/step19.png">
+
 Refresh the demo application in your browser, I was able to see that the “Fetching N records from the database.” message is now gone, indicating that the information you are seeing is obtained from ElastiCache:
 
 original image: step_images/step8 and step_images/step20
 
 <img src="https://github.com/CorrineTan/web-demo/blob/master/steps_images/step20.png">
 
-When uploading a new image, I was able to see this message again, indicating the cache is being updated:
-
-original image: step_images/step8 and step_images/step19
-
-<img src="https://github.com/CorrineTan/web-demo/blob/master/steps_images/step19.png">
 
 ## **LEVEL 5 - Multi EC2 Servers with CDN(CloudFront)**
 
