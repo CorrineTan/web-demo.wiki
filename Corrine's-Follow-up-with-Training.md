@@ -47,7 +47,7 @@ post_max_size = 100M
 
 original image: step_images/step1
 
-<img src="https://github.com/CorrineTan/web-demo/blob/master/steps_images/step1.png">
+<img src="https://github.com/CorrineTan/web-demo/blob/master/steps_images/step0.png">
 
 ## **LEVEL 1 - Two EC2 Server with EFS and ELB Web Application**
 
