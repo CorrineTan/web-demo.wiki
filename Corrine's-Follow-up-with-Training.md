@@ -24,25 +24,25 @@ Following John's totorial, we were able to accomplish this goal through the foll
 
 ![LEVEL 1](http://www.qyjohn.net/wp-content/uploads/2017/02/Level_1.png)
 
-**(1) LEVEL 2**
+**(2) LEVEL 2**
 
 ![LEVEL 2](http://www.qyjohn.net/wp-content/uploads/2017/03/Slide5.png)
 
-**(1) LEVEL 3**
+**(3) LEVEL 3**
 
 ![LEVEL 3](http://www.qyjohn.net/wp-content/uploads/2017/03/Slide6.png)
 
-**(1) LEVEL 4**
+**(4) LEVEL 4**
 
 ![LEVEL 4](http://www.qyjohn.net/wp-content/uploads/2017/03/Slide7.png)
 
 
-**(1) LEVEL 5**
+**(5) LEVEL 5**
 
 ![Web Demo](http://www.qyjohn.net/wp-content/uploads/2015/01/Level_5.png)
 
 
-**(1) LEVEL 6**
+**(6) LEVEL 6**
 
 ![Web Demo](http://www.qyjohn.net/wp-content/uploads/2015/01/Level_6.png)
 
