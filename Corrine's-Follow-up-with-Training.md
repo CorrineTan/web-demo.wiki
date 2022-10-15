@@ -107,7 +107,7 @@ original image: step_images/step7
 
 original image: step_images/step8 and step_images/step8_2
 
-ELB works and user session "sticks":
+ELB works as we can see different servers when refreshing the page. And user session "sticks" because of the ElasticCache:
 
 <img src="https://github.com/CorrineTan/web-demo/blob/master/steps_images/step8_1.png">
 <img src="https://github.com/CorrineTan/web-demo/blob/master/steps_images/step8_2.png">
@@ -125,8 +125,11 @@ ELB works and user session "sticks":
 /var/log/apache2/error.log
 
 **Problem I got:** 
-
+1. Blank page
+S3 need to open access to public
+ 
 **Output:** 
+
 
 ## **LEVEL 3 - Scaling EC2 Servers with ASG**
 
