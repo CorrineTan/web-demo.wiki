@@ -51,6 +51,36 @@ post_max_size = 100M
 
 <img src="http://www.qyjohn.net/wp-content/uploads/2017/02/Level_1.png" height="350" width="400" >
 
+**Tasks break-down:**
+1. EFS 
+Spin up a new EC2 instance and a EFS file system in the same VPC and subnet
+Mount the EFS file system to EC2 and chown that mounted directory /efs
+To avoid manually mount the EFS file system when the operating system is rebooted (can be verified by "df -h")
+2. Install Apache and PHP and clone git same as LEVEL 0. But we use /efs to store the web application (so that the configs can be shared between instances) 
+3. RDS
+Launch a MySQL RDS instance. Use Mysql client to connect to it and import demo data to RDS db.
+Modify config.php with RDS hostname, db name, username and password
+4. ElasticCache
+Use Redis cluster (php-redis module) to handle sessions
+Modify config.php with session handler information
+5. Create AMI of the existing EC2, and launch another one using this AMI
+6. ALB
+Create a target group (protocol: HTTP, port: 80) with the two EC2
+8. Browser link:
+http://elb-endpoint/web-demo/index.php
+7. Troubleshooting 
+Apache2 logs located in: /var/log/apache2/access.log and /var/log/apache2/error.log
+Test connection using nslookup and telnet
+
+**Problem I got:** 
+1. Connection Timed out
+``` 
+ubuntu@ip-172-31-95-90:~$ sudo mount -t nfs4 -o nfsvers=4.1,rsize=1048576,wsize=1048576,hard,timeo=600,retrans=2 [[fs-0c607aeed639bd08b.efs.us-east-1.amazonaws.com](http://fs-0c607aeed639bd08b.efs.us-east-1.amazonaws.com/)](http:~//fs-0c607aeed639bd08b.efs.us-east-1.amazonaws.com/):/ /efs
+--------------------------------
+mount.nfs4: Connection timed out
+``` 
+**Output:** 
+
 
 ## **LEVEL 2 - Two EC2 Server with S3 and ELB Web Application**
 
