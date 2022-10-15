@@ -44,6 +44,7 @@ upload_max_filesize = 100M
 post_max_size = 100M
 
 **Output:** 
+
 original image: step_images/step1
 
 <img src="https://github.com/CorrineTan/web-demo/blob/master/steps_images/step1.png">
@@ -99,6 +100,7 @@ Modified the db_hostname to ip adress of the DB server fixed the issue.
 4. ElasticCache port: 6379 for Redis 
 
 **Output:** 
+
 original image: step_images/step6
 
 <img src="https://github.com/CorrineTan/web-demo/blob/master/steps_images/step6.png">
