@@ -129,6 +129,17 @@ ELB works as we can see different servers when refreshing the page. And user ses
 S3 need to open access to public
  
 **Output:** 
+At this point I was able to see missing images, because the previously uploaded images are not available on S3:
+
+original image: step_images/step8 and step_images/step10
+
+<img src="https://github.com/CorrineTan/web-demo/blob/master/steps_images/step10.png">
+
+Newly uploaded images will go to S3 instead of local disk:
+
+original image: step_images/step8 and step_images/step11
+
+<img src="https://github.com/CorrineTan/web-demo/blob/master/steps_images/step11.png">
 
 
 ## **LEVEL 3 - Scaling EC2 Servers with ASG**
