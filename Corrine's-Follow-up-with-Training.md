@@ -202,7 +202,7 @@ original image: step_images/step8 and step_images/step14
 2. Change the config.php with the Cache configruations and open a redis connection with port 6379
 
 **Problem I got:** 
-N/A for this Level 💯 
+N/A 
 
 **Output:** 
 
@@ -224,17 +224,82 @@ original image: step_images/step8 and step_images/step20
 <img src="http://www.qyjohn.net/wp-content/uploads/2015/01/Level_5.png" height="350" width="400" >
 
 **Tasks break-down:**
+1. Create a CloudFront distribution with my S3 bucket as origin
+2. Update S3 bucket policy provided by CloudFront
+3. Modify config.php with CloudFront configs (baseurl)
 
 **Problem I got:** 
+N/A 
 
 **Output:** 
+
+When accessing the webpage, was able to see the request header was via CloudFormation:
+
+original image: step_images/step8 and step_images/step21
+
+<img src="https://github.com/CorrineTan/web-demo/blob/master/steps_images/step21.png">
 
 ## **LEVEL 6 - Multi EC2 Servers with Kinesis Analysis**
 
 <img src="http://www.qyjohn.net/wp-content/uploads/2015/01/Level_6.png" height="350" width="400" >
 
 **Tasks break-down:**
+0. Create a Kinesis Data Stream
+1. Configure your Apache to log in JSON format, by modifying "/etc/apache2/apache2.conf" - "LogFormat"
+2. Modify "/etc/apache2/sites-available/000-default.conf" to use access.log as custom log
+3. Install amazon-kinesis-agent
+4. Create a folder to store the checkpoint for Kinesis Agent to avoid "Kinesis Agent not starting : AccessDeniedException" issue
+5. Modify "/etc/aws-kinesis/agent.json" with kinesis endpoint, checkpoing files, log files information
+6. Checking updates with the agent: /var/log/aws-kinesis-agent
+7. Update Launch Configuration of ASG with the newly configured EC2 (AMI)
+8. Apache Benchmark tool (ab) to generate the web traffic automatically to have the streaming data
+9. Create Kinesis Analytics Application - SQL Applications to check the client ips.
 
 **Problem I got:** 
+Kinesis no logs:
+Error1: Missing a bracket in agent policy:
+```
+2022-10-15 06:05:17.316+0000  (main) com.amazon.kinesis.streaming.agent.Agent [INFO] Reading configuration from file: /etc/aws-kinesis/agent.json
+2022-10-15 06:05:17.320+0000  (main) com.amazon.kinesis.streaming.agent.Agent [ERROR] Unhandled error.
+com.amazon.kinesis.streaming.agent.config.ConfigurationException: Failed when reading configuration file: /etc/aws-kinesis/agent.json
+……
+Caused by: com.fasterxml.jackson.core.JsonParseException: Unexpected close marker '}': expected ']' (for Array starting at [Source: (FileInputStream); line: 7, column: 12])
+at [Source: (FileInputStream); line: 13, column: 2]
+……
+```
+
+Error2: Added Kinesis policy to the IAM role
+```
+2022-10-15 06:43:09.361+0000 (sender-30) com.amazon.kinesis.streaming.agent.tailing.AsyncPublisher [ERROR] AsyncPublisher[kinesis:web-access-log:/var/log/apache2/access.log]:RecordBuffer(id=2,records=6,bytes=1725) Retriable send error (com.amazonaws.services.kinesis.model.AmazonKinesisException: User: arn:aws:sts::974087204884:assumed-role/PhotoWebS3FullRole/i-0f3ba7d2b60126ff5 is not authorized to perform: kinesis:PutRecords on resource: arn:aws:kinesis:us-east-1:974087204884:stream/web-access-log because no identity-based policy allows the kinesis:PutRecords action (Service: AmazonKinesis; Status Code: 400; Error Code: AccessDeniedException; Request ID: d9b28198-4b74-5d65-8276-d925d11f30b9)). Will retry.
+```
+Error3: Added CloudWatch policy to the IAM role
+```
+2022-10-15 06:51:42.678+0000  (cw-metrics-publisher) com.amazon.kinesis.streaming.agent.metrics.CWPublisherRunnable [WARN] Could not publish 5 datums to CloudWatch
+com.amazonaws.services.cloudwatch.model.AmazonCloudWatchException: User: arn:aws:sts::974087204884:assumed-role/PhotoWebS3FullRole/i-0f3ba7d2b60126ff5 is not authorized to perform: cloudwatch:PutMetricData because no identity-based policy allows the cloudwatch:PutMetricData action (Service: AmazonCloudWatch; Status Code: 403; Error Code: AccessDenied; Request ID: 118f9070-aad6-41b3-bfe7-e85f635a3462)
+```
+Finally looks correct:
+```
+2022-10-15 06:53:09.927+0000  (FileTailer[kinesis:web-access-log:/var/log/apache2/access.log].MetricsEmitter RUNNING) com.amazon.kinesis.streaming.agent.tailing.FileTailer [INFO] FileTailer[kinesis:web-access-log:/var/log/apache2/access.log]: Tailer Progress: Tailer has parsed 14 records (3794 bytes), transformed 0 records, skipped 0 records, and has successfully sent 11 records to destination.
+2022-10-15 06:53:09.933+0000  (Agent.MetricsEmitter RUNNING) com.amazon.kinesis.streaming.agent.Agent [INFO] Agent: Progress: 14 records parsed (3794 bytes), and 11 records sent successfully to destinations. Uptime: 180055ms
+2022-10-15 06:53:39.927+0000  (FileTailer[kinesis:web-access-log:/var/log/apache2/access.log].MetricsEmitter RUNNING) com.amazon.kinesis.streaming.agent.tailing.FileTailer [INFO] FileTailer[kinesis:web-access-log:/var/log/apache2/access.log]: Tailer Progress: Tailer has parsed 17 records (4794 bytes), transformed 0 records, skipped 0 records, and has successfully sent 17 records to destination.
+2022-10-15 06:53:39.934+0000  (Agent.MetricsEmitter RUNNING) com.amazon.kinesis.streaming.agent.Agent [INFO] Agent: Progress: 17 records parsed (4794 bytes), and 17 records sent successfully to destinations. Uptime: 210055ms
+2022-10-15 06:53:42.849+0000  (cw-metrics-publisher) com.amazon.kinesis.streaming.agent.metrics.CWPublisherRunnable [INFO] Successfully published 5 datums.
+2022-10-15 06:54:09.927+0000  (FileTailer[kinesis:web-access-log:/var/log/apache2/access.log].MetricsEmitter RUNNING) com.amazon.kinesis.streaming.agent.tailing.FileTailer [INFO] FileTailer[kinesis:web-access-log:/var/log/apache2/access.log]: Tailer Progress: Tailer has parsed 19 records (5336 bytes), transformed 0 records, skipped 0 records, and has successfully sent 17 records to destination.
+2022-10-15 06:54:09.933+0000  (Agent.MetricsEmitter RUNNING) com.amazon.kinesis.streaming.agent.Agent [INFO] Agent: Progress: 19 records parsed (5336 bytes), and 17 records sent successfully to destinations. Uptime: 240055ms
+2022-10-15 06:54:39.927+0000  (FileTailer[kinesis:web-access-log:/var/log/apache2/access.log].MetricsEmitter RUNNING) com.amazon.kinesis.streaming.agent.tailing.FileTailer [INFO] FileTailer[kinesis:web-access-log:/var/log/apache2/access.log]: Tailer Progress: Tailer has parsed 21 records (5878 bytes), transformed 0 records, skipped 0 records, and has successfully sent 17 records to destination.
+2022-10-15 06:54:39.933+0000  (Agent.MetricsEmitter RUNNING) com.amazon.kinesis.streaming.agent.Agent [INFO] Agent: Progress: 21 records parsed (5878 bytes), and 17 records sent successfully to destinations. Uptime: 270055ms
+2022-10-15 06:55:09.927+0000  (FileTailer[kinesis:web-access-log:/var/log/apache2/access.log].MetricsEmitter RUNNING) com.amazon.kinesis.streaming.agent.tailing.FileTailer [INFO] FileTailer[kinesis:web-access-log:/var/log/apache2/access.log]: Tailer Progress: Tailer has parsed 23 records (6420 bytes), transformed 0 records, skipped 0 records, and has successfully sent 22 records to destination.
+2022-10-15 06:55:09.933+0000  (Agent.MetricsEmitter RUNNING) com.amazon.kinesis.streaming.agent.Agent [INFO] Agent: Progress: 23 records parsed (6420 bytes), and 22 records sent successfully to destinations. Uptime: 300055ms
+```
 
 **Output:** 
+
+Kinesis Agent successfully started:
+original image: step_images/step8 and step_images/step24
+
+<img src="https://github.com/CorrineTan/web-demo/blob/master/steps_images/step24.png">
+
+Kinesis Analysis Report Generated:
+original image: step_images/step8 and step_images/step25
+
+<img src="https://github.com/CorrineTan/web-demo/blob/master/steps_images/step25.png">
