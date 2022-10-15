@@ -34,15 +34,20 @@ http://public-ip-address-of-your-ec2-instance/web-demo/index.php
 Apache2 logs located in: /var/log/apache2/access.log and /var/log/apache2/error.log
 7. Upload Large image (>20MB) for testing and should get into broken image issue. 
 
-Output:
-
-<img src="https://github.com/CorrineTan/web-demo/blob/master/steps_images/step1.png" height="400" width="600" >
-
 Problem I got:
 1. Upload Large image test_images/people.jpg (2.8MB) for testing and got into broken image issue:
+How to upload large size files to Apache WebServer PHP:
+https://www.rumahtulip.nl/blog/index.php/apache/how-to-increase-upload-file-size-limit-on-php-apache
+Action: 
+--- /etc/php/apache2/php.ini ----
+upload_max_filesize = 100M
+post_max_size = 100M
+
+Output:
+
+<img src="https://github.com/CorrineTan/web-demo/blob/master/steps_images/step1.png">
 
  
-
 **(1) LEVEL 1 - Two EC2 Server with EFS and ELB Web Application**
 
 <img src="http://www.qyjohn.net/wp-content/uploads/2017/02/Level_1.png" height="350" width="400" >
