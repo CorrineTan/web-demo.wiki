@@ -17,7 +17,8 @@ Following John's totorial, we were able to accomplish this goal through the foll
 (6) Use Kinesis Analytics to perform simple near realtime analysis for your web traffic. 
 
 **(0) LEVEL 0 - Single EC2 Server Web Application**
-<img src="http://www.qyjohn.net/wp-content/uploads/2017/03/Slide3.png" height="200" width="200" >
+
+<img src="http://www.qyjohn.net/wp-content/uploads/2017/03/Slide3.png" height="400" width="400" >
 
 ![LEVEL 0](http://www.qyjohn.net/wp-content/uploads/2017/03/Slide3.png)
 
