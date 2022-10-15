@@ -20,7 +20,7 @@ Following John's totorial, we were able to accomplish this goal through the foll
 
 <img src="http://www.qyjohn.net/wp-content/uploads/2017/03/Slide3.png" height="350" width="400" >
 
-** Tasks break-down: **
+**Tasks break-down:**
 1. Launch an EC2 Instance with Ubuntu 18.04, with SSH and Port 80 (HTTP) open
 When SSH, note that the default username for Ubuntu AMI's is ubuntu, not ec2-user
 2. Install: apt-get, mysql-server, mysql_secure_installation, awscli, apache2, php, libapache2-mod-php, php-mysql, php-curl, php-xml, php-memcached, php-mbstring, git
@@ -34,7 +34,7 @@ http://public-ip-address-of-your-ec2-instance/web-demo/index.php
 Apache2 logs located in: /var/log/apache2/access.log and /var/log/apache2/error.log
 7. Upload Large image (>20MB) for testing and should get into broken image issue. 
 
-** Problem I got: ** 
+**Problem I got:** 
 1. Upload Large image test_images/people.jpg (2.8MB) for testing and got into broken image issue:
 How to upload large size files to Apache WebServer PHP:
 https://www.rumahtulip.nl/blog/index.php/apache/how-to-increase-upload-file-size-limit-on-php-apache
@@ -43,7 +43,7 @@ Action:
 upload_max_filesize = 100M
 post_max_size = 100M
 
-** Output: ** 
+**Output:** 
 
 <img src="https://github.com/CorrineTan/web-demo/blob/master/steps_images/step1.png">
 
