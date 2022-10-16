@@ -324,7 +324,7 @@ original image: step_images/step27
 
 <img src="https://github.com/CorrineTan/web-demo/blob/master/steps_images/step27.png">
 
-Was able to check the invader's public IP address (I use Apache BenchMark tool so it's should be my IP address)
+Was able to check the invader's public IP address (I use Apache BenchMark tool from my single laptop)
 
 original image: step_images/step28
 
