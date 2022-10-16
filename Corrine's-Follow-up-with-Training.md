@@ -277,6 +277,14 @@ Error3: Added CloudWatch policy to the IAM role
 2022-10-15 06:51:42.678+0000  (cw-metrics-publisher) com.amazon.kinesis.streaming.agent.metrics.CWPublisherRunnable [WARN] Could not publish 5 datums to CloudWatch
 com.amazonaws.services.cloudwatch.model.AmazonCloudWatchException: User: arn:aws:sts::974087204884:assumed-role/PhotoWebS3FullRole/i-0f3ba7d2b60126ff5 is not authorized to perform: cloudwatch:PutMetricData because no identity-based policy allows the cloudwatch:PutMetricData action (Service: AmazonCloudWatch; Status Code: 403; Error Code: AccessDenied; Request ID: 118f9070-aad6-41b3-bfe7-e85f635a3462)
 ```
+Error4: Got the whole architecture opened for a week, then got into 504 gateway error when opening the webpate. Checked the /var/log/apache2/error.log:
+
+```
+[Sun Oct 16 05:48:42.182049 2022] [php7:error] [pid 29759] [client 172.31.2.39:22270] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] Connection timed out in /efs/web-demo/config.php:50\nStack trace:\n#0 /efs/web-demo/config.php(50): PDO->__construct('mysql:host=172....', 'corrine', 'password')\n#1 /efs/web-demo/config.php(15): open_db_connection('172.31.6.229', 'web_demo', 'corrine', 'password')\n#2 /efs/web-demo/index.php(8): include('/efs/web-demo/c...')\n#3 {main}\n  thrown in /efs/web-demo/config.php on line 50
+[Sun Oct 16 05:50:29.294380 2022] [php7:error] [pid 29759] [client 52.94.133.137:30197] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] Connection timed out in /efs/web-demo/config.php:50\nStack trace:\n#0 /efs/web-demo/config.php(50): PDO->__construct('mysql:host=172....', 'corrine', 'password')\n#1 /efs/web-demo/config.php(15): open_db_connection('172.31.6.229', 'web_demo', 'corrine', 'password')\n#2 /efs/web-demo/index.php(8): include('/efs/web-demo/c...')\n#3 {main}\n  thrown in /efs/web-demo/config.php on line 50
+```
+Turns out the RDS went into sleep automatically.
+
 Finally looks correct:
 ```
 2022-10-15 06:53:09.927+0000  (FileTailer[kinesis:web-access-log:/var/log/apache2/access.log].MetricsEmitter RUNNING) com.amazon.kinesis.streaming.agent.tailing.FileTailer [INFO] FileTailer[kinesis:web-access-log:/var/log/apache2/access.log]: Tailer Progress: Tailer has parsed 14 records (3794 bytes), transformed 0 records, skipped 0 records, and has successfully sent 11 records to destination.
