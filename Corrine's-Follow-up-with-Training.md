@@ -318,7 +318,7 @@ https://aws.amazon.com/premiumsupport/knowledge-center/elb-capture-client-ip-add
 
 Basically edit the LogFormat in /etc/apache2/apache2.conf.
 
-Able to see Kinesis Metrics
+Able to see Kinesis Metrics:
 
 original image: step_images/step27
 
