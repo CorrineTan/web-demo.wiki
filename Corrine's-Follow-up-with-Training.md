@@ -308,6 +308,7 @@ original image: step_images/step24
 <img src="https://github.com/CorrineTan/web-demo/blob/master/steps_images/step24.png">
 
 Kinesis Analysis Report Generated:
+
 original image: step_images/step25
 
 <img src="https://github.com/CorrineTan/web-demo/blob/master/steps_images/step25.png">
@@ -316,3 +317,14 @@ Find out the inventors: capture client IP addresses in the web server logs behin
 https://aws.amazon.com/premiumsupport/knowledge-center/elb-capture-client-ip-addresses/
 
 Basically edit the LogFormat in /etc/apache2/apache2.conf.
+
+Able to see Kinesis Metrics
+
+original image: step_images/step27
+
+<img src="https://github.com/CorrineTan/web-demo/blob/master/steps_images/step27.png">
+
+Was able to check the invader's public IP address (I use Apache BenchMark tool so it's should be my IP address)
+original image: step_images/step28
+
+<img src="https://github.com/CorrineTan/web-demo/blob/master/steps_images/step28.png">
