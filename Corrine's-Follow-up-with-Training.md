@@ -175,13 +175,13 @@ https://unix.stackexchange.com/questions/20993/symbolic-link-not-allowed-or-link
 
 CloudWatch Alarms for scale-in and scale-out policies:
 
-original image: step_images/step8 and step_images/step15
+original image: step_images/step15
 
 <img src="https://github.com/CorrineTan/web-demo/blob/master/steps_images/step15.png">
 
 ASG Event triggerd:
 
-original image: step_images/step8 and step_images/step16
+original image: step_images/step16
 
 <img src="https://github.com/CorrineTan/web-demo/blob/master/steps_images/step16.png">
 
@@ -208,7 +208,7 @@ N/A
 
 When uploading a new image, I was able to see this message “Fetching N records from the database.”:
 
-original image: step_images/step8 and step_images/step19
+original image: step_images/step19
 
 <img src="https://github.com/CorrineTan/web-demo/blob/master/steps_images/step19.png">
 
