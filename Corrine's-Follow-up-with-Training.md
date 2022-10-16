@@ -131,13 +131,13 @@ S3 need to open access to public
 **Output:** 
 At this point I was able to see missing images, because the previously uploaded images are not available on S3:
 
-original image: step_images/step8 and step_images/step10
+original image: step_images/step10
 
 <img src="https://github.com/CorrineTan/web-demo/blob/master/steps_images/step10.png">
 
 Newly uploaded images will go to S3 instead of local disk:
 
-original image: step_images/step8 and step_images/step11
+original image: step_images/step11
 
 <img src="https://github.com/CorrineTan/web-demo/blob/master/steps_images/step11.png">
 
@@ -188,7 +188,7 @@ original image: step_images/step8 and step_images/step16
 
 Newly added EC2 instances:
 
-original image: step_images/step8 and step_images/step14
+original image: step_images/step14
 
 <img src="https://github.com/CorrineTan/web-demo/blob/master/steps_images/step14.png">
 
@@ -214,7 +214,7 @@ original image: step_images/step8 and step_images/step19
 
 Refresh the demo application in your browser, I was able to see that the “Fetching N records from the database.” message is now gone, indicating that the information you are seeing is obtained from ElastiCache:
 
-original image: step_images/step8 and step_images/step20
+original image: step_images/step20
 
 <img src="https://github.com/CorrineTan/web-demo/blob/master/steps_images/step20.png">
 
@@ -235,7 +235,7 @@ N/A
 
 When accessing the webpage, was able to see the request header was via CloudFormation:
 
-original image: step_images/step8 and step_images/step21
+original image: step_images/step21
 
 <img src="https://github.com/CorrineTan/web-demo/blob/master/steps_images/step21.png">
 
@@ -295,11 +295,11 @@ Finally looks correct:
 **Output:** 
 
 Kinesis Agent successfully started:
-original image: step_images/step8 and step_images/step24
+original image: step_images/step24
 
 <img src="https://github.com/CorrineTan/web-demo/blob/master/steps_images/step24.png">
 
 Kinesis Analysis Report Generated:
-original image: step_images/step8 and step_images/step25
+original image: step_images/step25
 
 <img src="https://github.com/CorrineTan/web-demo/blob/master/steps_images/step25.png">
